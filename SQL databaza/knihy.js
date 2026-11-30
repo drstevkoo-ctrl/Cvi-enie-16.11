@@ -128,6 +128,24 @@ function nacitajKnihy() {
                 }
             });
             bunkaAkcie.appendChild(cenaBtn);
+
+            // Cvicenie 11 (PDF 2.3): tlacidlo Pozicat
+            const pozicatBtn = document.createElement("button");
+            pozicatBtn.textContent = "Pozicat";
+            pozicatBtn.type = "button";
+            pozicatBtn.onclick = () => {
+                fetch("/api/vypozicky", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ kniha_id: kniha.id })
+                })
+                .then(async res => {
+                    const msg = await res.text();
+                    alert(msg);
+                    if (res.ok) nacitajKnihy();
+                });
+            };
+            bunkaAkcie.appendChild(pozicatBtn);
             riadok.appendChild(bunkaAkcie);
             zoznamKnihTable.appendChild(riadok);
         });

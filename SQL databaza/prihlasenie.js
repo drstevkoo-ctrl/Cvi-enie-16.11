@@ -16,7 +16,9 @@ function zobrazStavPrihlasenia() {
     odhlasitBtn.textContent = "Odhlasit sa";
     odhlasitBtn.onclick = () => {
         sessionStorage.removeItem("prihlasenyPouzivatel");
-        vysledokEl.innerHTML = "<p>Boli ste odhlaseny.</p>";
+        // Cvicenie 11: zmazanie HttpOnly cookie na serveri
+        fetch("/api/odhlasenie", { method: "POST" })
+            .then(() => location.reload());
     };
 
     vysledokEl.appendChild(info);

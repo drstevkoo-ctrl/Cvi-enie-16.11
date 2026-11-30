@@ -590,3 +590,12 @@ td button {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* Cvicenie 11: tmavy rezim (localStorage kluc "tema") */
+body.dark-mode {
+    background-color: #1e293b;
+    color: #f8fafc;
+}
+body.dark-mode table {
+    border-color: #475569;
+}

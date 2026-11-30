@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hostiteľ: 127.0.0.1
--- Čas generovania: Po 23.Nov 2026, 11:24
+-- Čas generovania: Po 30.Nov 2026, 11:06
 -- Verzia serveru: 10.11.16-MariaDB
 -- Verzia PHP: 8.5.12
 
@@ -32,25 +32,27 @@ CREATE TABLE `knihy` (
   `nazov` varchar(150) DEFAULT NULL,
   `autor` varchar(120) DEFAULT NULL,
   `rok` int(11) DEFAULT NULL,
-  `cena` decimal(10,2) NOT NULL DEFAULT 0.00
+  `cena` decimal(10,2) NOT NULL DEFAULT 0.00,
+  `pocet_kusov` int(11) NOT NULL DEFAULT 3,
+  `kategoria` varchar(50) NOT NULL DEFAULT 'Beletria'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Sťahujem dáta pre tabuľku `knihy`
 --
 
-INSERT INTO `knihy` (`id`, `nazov`, `autor`, `rok`, `cena`) VALUES
-(1, 'Pan prstenov', 'J. R. R. Tolkien', 1954, 0.00),
-(2, 'Lakomec', 'Molière', 1668, 10.00),
-(3, 'Zločin a trest', 'F. M. Dostojevskij', 1866, 5.00),
-(4, '1984', 'George Orwell', 1949, 0.00),
-(5, 'Malý princ', 'Antoine de Saint-Exupéry', 1943, 0.00),
-(6, 'Na západe nič nové', 'Erich Maria Remarque', 1929, 0.00),
-(7, 'Matka', 'Jozef Gregor Tajovský', 1921, 0.00),
-(8, 'Hamlet', 'William Shakespeare', 1603, 0.00),
-(9, 'Kto chytá v žite', 'J. D. Salinger', 1951, 0.00),
-(10, 'Hobbit', 'J. R. R. Tolkien', 1937, 0.00),
-(13, 'Konstruovanie 1', 'Miroslav Bosansky', 2008, 0.00);
+INSERT INTO `knihy` (`id`, `nazov`, `autor`, `rok`, `cena`, `pocet_kusov`, `kategoria`) VALUES
+(1, 'Pan prstenov', 'J. R. R. Tolkien', 1954, 0.00, 3, 'Beletria'),
+(2, 'Lakomec', 'Molière', 1668, 10.00, 3, 'Beletria'),
+(3, 'Zločin a trest', 'F. M. Dostojevskij', 1866, 5.00, 3, 'Beletria'),
+(4, '1984', 'George Orwell', 1949, 0.00, 2, 'Sci-Fi'),
+(5, 'Malý princ', 'Antoine de Saint-Exupéry', 1943, 0.00, 3, 'Beletria'),
+(6, 'Na západe nič nové', 'Erich Maria Remarque', 1929, 0.00, 3, 'Beletria'),
+(7, 'Matka', 'Jozef Gregor Tajovský', 1921, 0.00, 3, 'Beletria'),
+(8, 'Hamlet', 'William Shakespeare', 1603, 0.00, 3, 'Beletria'),
+(9, 'Kto chytá v žite', 'J. D. Salinger', 1951, 0.00, 3, 'Beletria'),
+(10, 'Hobbit', 'J. R. R. Tolkien', 1937, 0.00, 3, 'Beletria'),
+(13, 'Konstruovanie 1', 'Miroslav Bosansky', 2008, 0.00, 3, 'Beletria');
 
 -- --------------------------------------------------------
 
@@ -74,6 +76,30 @@ INSERT INTO `pouzivatelia` (`id`, `meno`, `email`, `heslo_hash`, `vytvoreny`) VA
 (1, 'TimoAdminTheGoat', 'dr.stevkoo@gmail.com', '$2b$10$9bAuI1MEzawcNtxoDi9oPOB4vU9OBg1eV0mFyzFpIq5rbefLn.UuS', '2026-11-23 10:14:17'),
 (2, 'jano', 'jankoaaadsadmrkvicka@gmail.com', '$2b$10$NnWy1LNXBfNL9SCu1XkUN.w0vbr4Bsmo6BIPIzrJuuU7cZyvXDFma', '2026-11-23 10:15:11');
 
+-- --------------------------------------------------------
+
+--
+-- Štruktúra tabuľky pre tabuľku `vypozicky`
+--
+
+CREATE TABLE `vypozicky` (
+  `id` int(11) NOT NULL,
+  `pouzivatel_id` int(11) NOT NULL,
+  `kniha_id` int(11) NOT NULL,
+  `datum_vypozicky` date NOT NULL,
+  `vratena` tinyint(1) NOT NULL DEFAULT 0,
+  `poznamka` varchar(200) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Sťahujem dáta pre tabuľku `vypozicky`
+--
+
+INSERT INTO `vypozicky` (`id`, `pouzivatel_id`, `kniha_id`, `datum_vypozicky`, `vratena`, `poznamka`) VALUES
+(1, 1, 1, '2026-11-10', 0, 'Predlzena vypozicka'),
+(2, 1, 2, '2026-11-15', 1, NULL),
+(3, 1, 3, '2026-11-22', 0, 'Poskodeny obal');
+
 --
 -- Kľúče pre exportované tabuľky
 --
@@ -92,6 +118,12 @@ ALTER TABLE `pouzivatelia`
   ADD UNIQUE KEY `email` (`email`);
 
 --
+-- Indexy pre tabuľku `vypozicky`
+--
+ALTER TABLE `vypozicky`
+  ADD PRIMARY KEY (`id`);
+
+--
 -- AUTO_INCREMENT pre exportované tabuľky
 --
 
@@ -105,7 +137,13 @@ ALTER TABLE `knihy`
 -- AUTO_INCREMENT pre tabuľku `pouzivatelia`
 --
 ALTER TABLE `pouzivatelia`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT pre tabuľku `vypozicky`
+--
+ALTER TABLE `vypozicky`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
