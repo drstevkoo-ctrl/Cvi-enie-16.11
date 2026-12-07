@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hostiteľ: 127.0.0.1
--- Čas generovania: Po 07.Dec 2026, 10:28
+-- Čas generovania: Po 07.Dec 2026, 19:06
 -- Verzia serveru: 10.11.16-MariaDB
 -- Verzia PHP: 8.5.12
 
@@ -73,8 +73,7 @@ CREATE TABLE `pouzivatelia` (
 --
 
 INSERT INTO `pouzivatelia` (`id`, `meno`, `email`, `heslo_hash`, `vytvoreny`) VALUES
-(2, 'jano', 'jankoaaadsadmrkvicka@gmail.com', '$2b$10$NnWy1LNXBfNL9SCu1XkUN.w0vbr4Bsmo6BIPIzrJuuU7cZyvXDFma', '2026-11-23 10:15:11'),
-(6, 'Timotej Nechala', 'dr.stevkoo@gmail.com', '$2b$10$rUJdT83hj.n5rwPnG24gB.yqxr5cSChNZZoVQ13Dvt/64.F0UouCe', '2026-11-30 10:31:38');
+(7, 'ADMIN', 'dr.stevkoo@gmail.com', '$2b$10$AoLR3LHF0VbhZYMs7rL5BOsskKc9J79PFOshG9/W0EDq1Zc4jAcza', '2026-12-07 18:03:49');
 
 -- --------------------------------------------------------
 
@@ -99,7 +98,8 @@ INSERT INTO `vypozicky` (`id`, `pouzivatel_id`, `kniha_id`, `datum_vypozicky`, `
 (1, 1, 1, '2026-11-10', 0, 'Predlzena vypozicka'),
 (2, 1, 2, '2026-11-15', 1, NULL),
 (3, 1, 3, '2026-11-22', 0, 'Poskodeny obal'),
-(5, 6, 1, '2026-11-30', 0, NULL);
+(5, 6, 1, '2026-11-30', 0, NULL),
+(6, 7, 5, '2026-12-07', 1, NULL);
 
 --
 -- Kľúče pre exportované tabuľky
@@ -138,13 +138,13 @@ ALTER TABLE `knihy`
 -- AUTO_INCREMENT pre tabuľku `pouzivatelia`
 --
 ALTER TABLE `pouzivatelia`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT pre tabuľku `vypozicky`
 --
 ALTER TABLE `vypozicky`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

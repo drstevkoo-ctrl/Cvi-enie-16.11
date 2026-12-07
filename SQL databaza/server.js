@@ -1,14 +1,31 @@
+// Cvicenie 12: nacitanie premennych prostredia zo suboru .env hned na zaciatku
+require("dotenv").config();
+
 const express = require('express');
 const mysql = require("mysql2");
 const bcrypt = require("bcryptjs");
 const app = express();
+const cors = require("cors");
+
+// Cvicenie 12: konfiguracia z premennych prostredia (process.env)
+const PORT = Number(process.env.PORT) || 3000;
+const NODE_ENV = process.env.NODE_ENV || "development";
+const jeProdukcia = NODE_ENV === "production";
+// Povolena adresa klienta bez koncovej lomky
+const CORS_ORIGIN = (process.env.CORS_ORIGIN || "http://localhost:3000").replace(/\/+$/, "");
+
+// CORS: povoleny povod z .env + credentials (kvoli HttpOnly cookie)
+app.use(cors({
+    origin: CORS_ORIGIN,
+    credentials: true
+}));
 
 app.use(express.json());
 const cookieParser = require("cookie-parser");
 app.use(cookieParser());
 
 // Súbory servera sa nesmú dať otvoriť v prehliadači (napr. /server.js s heslom k databáze).
-const skryteSubory = ["/server.js", "/package.json", "/package-lock.json"];
+const skryteSubory = ["/server.js", "/package.json", "/package-lock.json", "/.env", "/.env.example"];
 app.use((req, res, next) => {
     if (skryteSubory.includes(req.path) || req.path.startsWith("/node_modules")) {
         return res.status(404).sendFile(__dirname + "/404.html");
@@ -18,13 +35,17 @@ app.use((req, res, next) => {
 
 app.use(express.static(__dirname));
 
+// Cvicenie 12: udaje pre pripojenie k MySQL z premennych prostredia
 const db = mysql.createConnection({
-    host: "localhost", 
-    user: "root",
-    password: "",database: "knihy", dateStrings: true
+    host: process.env.DB_HOST || "localhost",
+    port: Number(process.env.DB_PORT) || 3306,
+    user: process.env.DB_USER || "root",
+    password: process.env.DB_PASSWORD || "",
+    database: process.env.DB_NAME || "knihy",
+    dateStrings: true
 });
  db.connect((error) => {
-    if (error) console.log("Chyba databazy:",error);
+    if (error) console.log("Chyba databazy:", jeProdukcia ? error.code : error);
     else console.log("Databaza pripojena");
  });
 
@@ -365,16 +386,51 @@ app.get("/api/vystupy/:typ", (req, res) => {
   }
 
   db.query(sql, parametre, (error, riadky) => {
-    if (error) return res.status(500).send("Chyba SQL: " + error.message);
+    if (error) {
+      console.error("Chyba SQL vo vystupe:", error);
+      // V produkcii neposielame klientovi surovu SQL chybu
+      return res.status(500).send(jeProdukcia ? "Chyba SQL" : "Chyba SQL: " + error.message);
+    }
     res.json(riadky);
   });
+});
+
+// ---------- Cvicenie 12: healthcheck endpoint ----------
+app.get("/health", (req, res) => {
+    db.query("SELECT 1", (error) => {
+        if (error) {
+            console.error("Healthcheck - databaza neodpoveda:", error);
+            return res.status(503).json({
+                status: "error",
+                aplikacia: "ok",
+                databaza: "nedostupna",
+                prostredie: NODE_ENV,
+                cas: new Date().toISOString()
+            });
+        }
+        res.status(200).json({
+            status: "ok",
+            aplikacia: "ok",
+            databaza: "ok",
+            prostredie: NODE_ENV,
+            cas: new Date().toISOString()
+        });
+    });
 });
 
 app.use((req, res) => {
     res.status(404).sendFile(__dirname + "/404.html");
 });
 
-const port = Number(process.env.PORT) || 3000;
-app.listen(port, () => {
-    console.log(`http://localhost:${port}`);
+// Cvicenie 12: centralne spracovanie chyb - v produkcii bez stack trace
+app.use((err, req, res, next) => {
+    console.error("Chyba servera:", err);
+    if (jeProdukcia) {
+        return res.status(500).json({ sprava: "Interna chyba servera" });
+    }
+    res.status(500).json({ sprava: err.message, stack: err.stack });
+});
+
+app.listen(PORT, () => {
+    console.log(`http://localhost:${PORT} (NODE_ENV=${NODE_ENV})`);
 });
