@@ -132,7 +132,6 @@ function nacitajKnihy() {
             // Cvicenie 11 (PDF 2.3): tlacidlo Pozicat
             const pozicatBtn = document.createElement("button");
             pozicatBtn.textContent = "Pozicat";
-            pozicatBtn.type = "button";
             pozicatBtn.onclick = () => {
                 fetch("/api/vypozicky", {
                     method: "POST",

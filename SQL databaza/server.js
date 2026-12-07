@@ -21,7 +21,7 @@ app.use(express.static(__dirname));
 const db = mysql.createConnection({
     host: "localhost", 
     user: "root",
-    password: "",database: "knihy"
+    password: "",database: "knihy", dateStrings: true
 });
  db.connect((error) => {
     if (error) console.log("Chyba databazy:",error);

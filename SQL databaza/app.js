@@ -138,3 +138,4 @@ function inicializujStav() {
 // Zavolajte po nacitani topbaru (alebo na DOMContentLoaded)
 // Topbar sa nacitava asynchronne cez fetch("topbar.html"), preto sa inicializujStav()
 // vola vo vnutri .then(...) po vlozeni topbaru (vyssie), aby temaBtn a stavPrihlasenia uz existovali v DOM.
+document.addEventListener("DOMContentLoaded", inicializujStav);
